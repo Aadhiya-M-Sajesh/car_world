@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <h1><b>Car World</b></h1>
+    <div class="row">
+        <div id="first" class="col1">
+            <h2>Enter Details</h2>
+            <br>
+            <form action="">
+<label for="small-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-black">Car Brand</label>
+      <input type="text" id="car_brand" class="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500  dark:border-gray-600 dark:placeholder-gray-400 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      <br>
+      <label for="small-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-black">Price</label>
+      <input type="text" id="car_price" class="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500  dark:border-gray-600 dark:placeholder-gray-400 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      <br><label for="small-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-black">Key</label>
+      <input type="text" id="car_key" class="block w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500  dark:border-gray-600 dark:placeholder-gray-400 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      <br>
+      <button onclick="store_record()" id="but_store" class="border">Store Records</button>
+        </div>
+        
+        <div class="col">
+            <h2>Enter key to <br> Retrive Item</h2>
+            <br>
+<label for="small-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-black">Key</label>
+      <input type="text" id="retrive" class="block1 w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500  dark:border-gray-600 dark:placeholder-gray-400 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      <button type="button" onclick="retrieve_record()" id="but_retrive" class="border">Retrive Records</button>
+      <div id="result"></div>
+        </div>
+        <div class="col">
+            <h2>Enter key to <br> Delete Item</h2>
+            <br>
+<label for="small-input" class="block mb-2 text-sm font-medium text-gray-900 dark:text-black">Key</label>
+      <input type="text" id="clr" class="block1 w-full p-2 text-gray-900 border border-gray-300 rounded-lg bg-gray-50 text-xs focus:ring-blue-500 focus:border-blue-500  dark:border-gray-600 dark:placeholder-gray-400 dark:text-black dark:focus:ring-blue-500 dark:focus:border-blue-500">
+      <button onclick="removeby_id()" type="button" id="but_remove" class="border">Remove Records</button>
+        </div>
+    </div>
+    </form>
+    <br>
+    <button onclick="clear_data()" id="but_clear" class="border">Clear all Records</button>
+    
+    <script>
+        function store_record(){
+            let car_details = {
+                brand : car_brand.value,
+                price : car_price.value,
+                key : car_key.value
+            }
+            if(car_details.brand==""||car_details.price==""||car_details.key==""){
+                alert("please fill the form")
+            return;
+            }
+            if (localStorage.getItem(car_details.key)) {
+                alert("Already exist")
+
+            }
+            else{
+                localStorage.setItem(car_details.key,JSON.stringify(car_details))
+            alert("car details addes successfully")
+             document.getElementById("form").reset();
+            }
+        }
+        function retrieve_record(){
+            const key = document.getElementById("retrive").value; //input box value
+            const car_details = JSON.parse(localStorage.getItem(key))
+            if(car_details) {
+                document.getElementById("result").innerHTML =`
+                <p>BRAND : ${car_details.brand}</P><P>PRICE : ${car_details.price}</P><P>KEY : ${car_details.key}`
+            }
+            else{
+                document.getElementById("result").innerHTML=`<p>Car details not found</p>`
+            }
+        }
+       function removeby_id(){
+        let cdata=clr.value
+        console.log(cdata);
+        localStorage.removeItem(cdata);
+        alert("Data Removed successfully")
+    }
+        function clear_data(){
+            localStorage.clear();
+            alert("clear data successfully")
+        }
+
+        
+    </script>
+    <style>
+        h1{
+            margin-top: 30px;
+            text-align: center;
+            font-size: xx-large;
+            color: rgba(0, 0, 255, 0.559);
+        }
+        .row{
+            display: flex;
+            justify-content: space-around;
+            background-color: rgb(255, 255, 255);
+            margin-top: 50px;
+            
+            
+        }
+         input{
+            width: 400px;
+            margin-left: 30px;
+            
+        } 
+        h2{
+            margin-top: 35px;
+            text-align: center;
+            font-size: xx-large;
+            color: rgba(0, 0, 255, 0.559);
+        }
+        .col{
+            background-color: rgb(255, 255, 255);
+            width: 350px;
+            /* padding: 30px; */
+            border-radius: 20px;
+            box-shadow: 2px 2px 4px black;
+
+        }
+        .col1{
+            width: 450px;
+            height: 500px;
+            background-color: rgb(255, 255, 255);
+            /* padding: 30px; */
+            border-radius: 20px;
+            box-shadow: 2px 2px 4px black;
+
+        }   
+        .block{
+            font-size: large;
+            margin-left: 30px;
+            
+        }
+        .block1{
+            width: 290px;
+        }
+        #but_store{
+            align-items: center;
+            width: 200px;
+            height: 40px;
+            border-radius: 10px;
+            margin-left: 100px;
+            color: rgba(0, 0, 255, 0.559);
+            border-color: rgba(0, 0, 255, 0.559);
+            
+        }
+        #but_retrive{
+            align-items: center;
+            width: 200px;
+            height: 40px;
+            border-radius: 10px;
+            margin-left: 80px;
+            margin-top: 20px;
+            color: rgba(0, 0, 255, 0.559);
+            border-color: rgba(0, 0, 255, 0.559);
+        }
+        #but_remove{
+            align-items: center;
+            width: 200px;
+            height: 40px;
+            border-radius: 10px;
+            margin-left: 80px;
+            margin-top: 20px;
+            color: red;
+            border-color: red;
+        }
+        #but_clear{
+          align-items: center;
+            width: 1300px;
+            height: 40px;
+            border-radius: 10px;
+            margin-left: 90px;
+            margin-top: 15px;
+            background-color: black;
+            color: white;  
+        }
+        #result{
+            color: green;
+            margin-left: 110px;
+            font-size: large;
+            margin-top: 50px;
+            
+        }  
+
+    </style>
+</body>
+</html>
